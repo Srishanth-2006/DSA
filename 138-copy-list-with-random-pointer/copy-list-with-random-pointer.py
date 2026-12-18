@@ -14,20 +14,28 @@ class Solution(object):
         :rtype: Node
         """
         if head is None:
-            return head
-        mapping = {}
+            return None
+        curr=head
+        while curr:
+            copy=Node(curr.val)
+            copy.next=curr.next
+            curr.next=copy
+            curr=copy.next
+        curr=head
+        while curr:
+            if curr.random:
+                curr.next.random=curr.random.next
+            curr=curr.next.next
+        copy_head = head.next
         curr = head
         while curr is not None:
-            mapping[curr] = Node(curr.val)
+            copy = curr.next
+            curr.next = copy.next
+            copy.next = copy.next.next if copy.next is not None else None
             curr = curr.next
 
-        orig_head = head
-        while head is not None:
-            mapping[head].next = mapping.get(head.next)
-            mapping[head].random = mapping.get(head.random)
-            head = head.next
+        return copy_head
 
-        return mapping[orig_head]
         
         
         
