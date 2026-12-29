@@ -6,17 +6,18 @@ class Solution(object):
         """
         stk = []
         for i in s:
-            if i != ']':
-                stk.append(i)
-            else:
-                tp = ''
+            if i == ']':
+                sp = ''
                 while stk[-1] != '[':
-                    tp = stk.pop() + tp
+                    sp = stk.pop() + sp
                 stk.pop()
 
-                num_str = ''
+                num = ''
                 while stk and stk[-1].isdigit():
-                    num_str = stk.pop() + num_str
-                stk.append(int(num_str) * tp)
+                    num = stk.pop() + num
 
-        return "".join(stk)
+                sp = int(num) * sp
+                stk.append(sp)
+            else:
+                stk.append(i)
+        return ''.join(stk)
